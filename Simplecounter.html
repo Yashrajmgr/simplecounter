@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Counter</title>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg,#4facfe,#00f2fe);
+    }
+
+    .container {
+        background: #fff;
+        padding: 30px 40px;
+        text-align: center;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        width: 330px;
+        transition: transform .3s ease;
+    }
+
+    .container:hover {
+        transform: translateY(-4px);
+    }
+
+    .counter {
+        font-size: 3.5em;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #333;
+        transition: transform .2s ease;
+    }
+
+    button {
+        padding: 10px 18px;
+        font-size: 1.1em;
+        margin: 6px;
+        cursor: pointer;
+        border-radius: 10px;
+        border: none;
+        transition: all .2s ease;
+    }
+
+    .inc { background: #4CAF50; color: white; }
+    .dec { background: #f44336; color: white; }
+    .reset { background: #ff9800; color: white; }
+
+    button:hover { opacity: .9; }
+    button:active { transform: scale(.95); }
+
+    .clicks {
+        font-size: 1.1em;
+        margin-top: 15px;
+        color: #222;
+    }
+
+    span { font-weight: 700; }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="counter" id="count">0</div>
+
+    <div>
+        <button class="dec" onclick="dec()">−</button>
+        <button class="inc" onclick="inc()">+</button>
+        <button class="reset" onclick="resetCounter()">⟲ Reset</button>
+    </div>
+
+    <div class="clicks">
+        Increment Clicks: <span id="incCount">0</span><br>
+        Decrement Clicks: <span id="decCount">0</span>
+    </div>
+</div>
+
+<script>
+    // Load saved values if exist
+    let c = +localStorage.getItem("count") || 0;
+    let ci = +localStorage.getItem("incClicks") || 0;
+    let cd = +localStorage.getItem("decClicks") || 0;
+
+    const count = document.getElementById("count");
+    const incCount = document.getElementById("incCount");
+    const decCount = document.getElementById("decCount");
+
+    function inc() {
+        c++;
+        ci++;
+        update();
+    }
+
+    function dec() {
+        if (c > 0) {
+            c--;
+            cd++;
+            update();
+        }
+    }
+
+    function resetCounter(){
+        c = 0; ci = 0; cd = 0;
+        update();
+    }
+
+    function update() {
+        count.textContent = c;
+        incCount.textContent = ci;
+        decCount.textContent = cd;
+
+        // save values in localStorage
+        localStorage.setItem("count", c);
+        localStorage.setItem("incClicks", ci);
+        localStorage.setItem("decClicks", cd);
+
+        // number pop animation
+        count.style.transform = "scale(1.2)";
+        setTimeout(() => count.style.transform = "scale(1)", 150);
+    }
+
+    update(); // initial render
+</script>
+</body>
+</html>
